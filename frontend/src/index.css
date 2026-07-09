@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-gray-100 font-sans antialiased;
+    background-image: radial-gradient(ellipse at top, #1a2235 0%, #0a0e1a 60%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-600 rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           bg-brand-gradient text-white shadow-glow
+           hover:shadow-glow-lg hover:scale-105
+           transition-all duration-200 ease-out
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           text-gray-300 border border-surface-600
+           hover:bg-surface-700 hover:border-brand-500 hover:text-white
+           transition-all duration-200 ease-out;
+  }
+
+  .card {
+    @apply bg-card-gradient border border-surface-600 rounded-2xl
+           shadow-card backdrop-blur-sm
+           transition-all duration-300 ease-out
+           hover:border-brand-500 hover:shadow-glow hover:-translate-y-1;
+  }
+
+  .input {
+    @apply w-full bg-surface-700 border border-surface-500 rounded-xl px-4 py-3
+           text-gray-100 placeholder-gray-500
+           focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-genre {
+    @apply badge bg-brand-900 text-brand-300 border border-brand-800;
+  }
+
+  .badge-score {
+    @apply badge bg-emerald-900 text-emerald-300 border border-emerald-800;
+  }
+
+  .badge-strategy {
+    @apply badge bg-violet-900 text-violet-300 border border-violet-800;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-white mb-6 flex items-center gap-3;
+  }
+
+  .star {
+    @apply cursor-pointer text-2xl transition-all duration-150 ease-out select-none;
+  }
+
+  .star:hover,
+  .star.active {
+    @apply text-amber-400 scale-110;
+  }
+
+  .star.inactive {
+    @apply text-gray-600;
+  }
+}
